@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: http://roofingpro.netlify.app/sitemap.xml

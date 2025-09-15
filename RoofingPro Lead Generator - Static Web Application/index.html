@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+  <title>Roofing Pro - Reliable Roofing Services</title>
+  <meta charset="UTF-8">
+  <meta name="description" content="Roofing Pro provides high-quality roofing services including installation, repair, and maintenance. Trusted professionals with affordable pricing.">
+  <meta name="keywords" content="roofing, roof repair, roof installation, roofing services, roofing company">
+  <meta name="author" content="Roofing Pro">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Open Graph for social media -->
+  <meta property="og:title" content="Roofing Pro - Reliable Roofing Services">
+  <meta property="og:description" content="Trusted roofing experts for repair, installation, and maintenance. Serving your roofing needs with excellence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://roofingpro.netlify.app">
+  <meta property="og:image" content="http://roofingpro.netlify.app/roofing-banner.jpg"> <!-- Replace with your image -->
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoofingPro | Instant Roof Repair Estimates</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">RP</div>
+                    <span>RoofingPro</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="cta-button" onclick="scrollToCalculator()">Get Instant Quote</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Instant Roof Repair Estimates in 60 Seconds</h1>
+                <p>Generate qualified leads with our no-hassle roofing calculator. No website needed. Get started today!</p>
+                <button class="cta-button" onclick="scrollToCalculator()">Try Our Calculator</button>
+            </div>
+            <div class="hero-image">
+                <div>Increase Your Roofing Leads by 300%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Lead Generation</h2>
+                <p>Everything you need to capture roofing leads without a website or database</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">$</div>
+                    <h3>Instant Quotes</h3>
+                    <p>Generate accurate price estimates in real-time based on roof size and materials</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>Lead Capture</h3>
+                    <p>Collect contact information and project details directly from customers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>PDF Estimates</h3>
+                    <p>Automatically generate professional PDF estimates for customers to download</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Ready</h3>
+                    <p>Works perfectly on all devices - smartphones, tablets, and desktops</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get Your Instant Roofing Estimate</h2>
+                <p>Fill out the form below to receive your personalized quote</p>
+            </div>
+            <div class="calculator-container">
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Smith" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="(555) 123-4567" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Property Address</label>
+                        <input type="text" id="address" class="form-control" placeholder="123 Main St, Anytown" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roofType">Roof Type</label>
+                        <select id="roofType" class="form-control" required>
+                            <option value="">Select Roof Type</option>
+                            <option value="asphalt">Asphalt Shingles</option>
+                            <option value="metal">Metal Roofing</option>
+                            <option value="tile">Clay or Concrete Tile</option>
+                            <option value="slate">Slate Roofing</option>
+                            <option value="flat">Flat Roof</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roofSize">Roof Size (sq ft)</label>
+                        <div class="slider-container">
+                            <input type="range" id="roofSize" min="500" max="5000" value="1500" class="form-control">
+                            <span id="roofSizeValue" class="slider-value">1500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roofCondition">Roof Condition</label>
+                        <select id="roofCondition" class="form-control" required>
+                            <option value="">Select Condition</option>
+                            <option value="good">Good - Minor repairs needed</option>
+                            <option value="average">Average - Some damage</option>
+                            <option value="poor">Poor - Significant damage</option>
+                            <option value="replace">Full replacement needed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="quote-display">
+                        <h3>Your Estimated Cost</h3>
+                        <div id="quoteAmount" class="quote-amount">$5,250 - $7,800</div>
+                        <div id="quoteRange" class="quote-range">Based on 1500 sq ft asphalt roof</div>
+                    </div>
+                    
+                    <button type="submit" class="cta-button" style="width: 100%;">Get Detailed Estimate PDF</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted by Roofing Professionals</h2>
+                <p>See what our clients say about our lead generation solution</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"RoofingPro has transformed our lead generation. We're booking 3x more consultations since implementing their system."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">MJ</div>
+                        <div>
+                            <h4>Mike Johnson</h4>
+                            <p>Elite Roofing Services</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The instant quote calculator has significantly reduced our lead acquisition costs. Highly recommend for any roofing business!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">SR</div>
+                        <div>
+                            <h4>Sarah Reynolds</h4>
+                            <p>Peak Roofing Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"We sold 5 roofing jobs in the first week using RoofingPro. The PDF estimate feature makes us look incredibly professional."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">DT</div>
+                        <div>
+                            <h4>David Thompson</h4>
+                            <p>Summit Roof Repair</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>RoofingPro</h3>
+                    <p>The ultimate lead generation solution for roofing contractors. Increase bookings and reduce lead costs.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Email: info@roofingpro.com</li>
+                        <li>Phone: (888) 555-ROOF</li>
+                        <li>Address: 123 Contractor Way, Reno, NV</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ready to Grow?</h3>
+                    <p>Get your customized lead generation system today</p>
+                    <button class="cta-button" onclick="openContactModal()">Contact Sales</button>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RoofingPro. All rights reserved. A premium lead generation solution for roofing businesses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h2>Estimate Generated Successfully!</h2>
+            <p>Your detailed roofing estimate PDF is ready to download. We've also sent a copy to your email.</p>
+            <div class="modal-buttons">
+                <button class="cta-button" onclick="downloadPDF()">Download PDF</button>
+                <button class="btn-outline" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        
+        // DOM Elements
+        const roofSizeSlider = document.getElementById('roofSize');
+        const roofSizeValue = document.getElementById('roofSizeValue');
+        const quoteForm = document.getElementById('quoteForm');
+        const quoteAmount = document.getElementById('quoteAmount');
+        const quoteRange = document.getElementById('quoteRange');
+        const successModal = document.getElementById('successModal');
+        
+        // Pricing model
+        const pricingModel = {
+            asphalt: { base: 3.5, range: 1.5 },
+            metal: { base: 7.0, range: 2.5 },
+            tile: { base: 10.0, range: 3.0 },
+            slate: { base: 15.0, range: 5.0 },
+            flat: { base: 5.0, range: 2.0 }
+        };
+        
+        // Condition multipliers
+        const conditionMultipliers = {
+            good: 0.9,
+            average: 1.0,
+            poor: 1.2,
+            replace: 1.5
+        };
+        
+        // Initialize the calculator
+        function initCalculator() {
+            // Set initial slider value
+            roofSizeValue.textContent = roofSizeSlider.value;
+            updateQuote();
+            
+            // Event listeners
+            roofSizeSlider.addEventListener('input', function() {
+                roofSizeValue.textContent = this.value;
+                updateQuote();
+            });
+            
+            document.getElementById('roofType').addEventListener('change', updateQuote);
+            document.getElementById('roofCondition').addEventListener('change', updateQuote);
+            
+            // Form submission
+            quoteForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                generateLead();
+            });
+        }
+        
+        // Update the quote display
+        function updateQuote() {
+            const roofSize = parseInt(roofSizeSlider.value);
+            const roofType = document.getElementById('roofType').value;
+            const condition = document.getElementById('roofCondition').value;
+            
+            if (!roofType || !condition) {
+                quoteAmount.textContent = '$0 - $0';
+                quoteRange.textContent = 'Select roof type and condition';
+                return;
+            }
+            
+            const basePrice = pricingModel[roofType].base;
+            const range = pricingModel[roofType].range;
+            const multiplier = conditionMultipliers[condition] || 1.0;
+            
+            const minPrice = roofSize * (basePrice - range/2) * multiplier;
+            const maxPrice = roofSize * (basePrice + range/2) * multiplier;
+            
+            // Format prices
+            const formattedMin = formatCurrency(minPrice);
+            const formattedMax = formatCurrency(maxPrice);
+            
+            // Get roof type name
+            const roofTypeName = document.getElementById('roofType').options[document.getElementById('roofType').selectedIndex].text;
+            
+            quoteAmount.textContent = `${formattedMin} - ${formattedMax}`;
+            quoteRange.textContent = `Based on ${roofSize} sq ft ${roofTypeName} roof`;
+        }
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return '$' + amount.toLocaleString(undefined, {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+        
+        // Generate lead and PDF
+        function generateLead() {
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const roofType = document.getElementById('roofType').value;
+            const roofSize = roofSizeSlider.value;
+            const condition = document.getElementById('roofCondition').value;
+            
+            // Get roof type name
+            const roofTypeName = document.getElementById('roofType').options[document.getElementById('roofType').selectedIndex].text;
+            
+            // Calculate prices
+            const basePrice = pricingModel[roofType].base;
+            const range = pricingModel[roofType].range;
+            const multiplier = conditionMultipliers[condition] || 1.0;
+            
+            const minPrice = roofSize * (basePrice - range/2) * multiplier;
+            const maxPrice = roofSize * (basePrice + range/2) * multiplier;
+            
+            // Create PDF
+            createPDF(name, email, phone, address, roofTypeName, roofSize, condition, minPrice, maxPrice);
+            
+            // Simulate email sending
+            simulateEmailSending(name, email, phone, address, roofTypeName, roofSize, condition, minPrice, maxPrice);
+            
+            // Show success modal
+            successModal.style.display = 'flex';
+        }
+        
+        // Create PDF estimate
+        function createPDF(name, email, phone, address, roofType, roofSize, condition, minPrice, maxPrice) {
+            const doc = new jsPDF();
+            
+            // Add logo and header
+            doc.setFontSize(22);
+            doc.setTextColor(26, 86, 219);
+            doc.text('RoofingPro Estimate', 105, 25, null, null, 'center');
+            
+            doc.setDrawColor(26, 86, 219);
+            doc.setLineWidth(0.5);
+            doc.line(20, 30, 190, 30);
+            
+            // Customer information
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Customer Information:', 20, 40);
+            doc.text(`Name: ${name}`, 20, 47);
+            doc.text(`Email: ${email}`, 20, 54);
+            doc.text(`Phone: ${phone}`, 20, 61);
+            doc.text(`Address: ${address}`, 20, 68);
+            
+            // Roof details
+            doc.text('Project Details:', 20, 80);
+            doc.text(`Roof Type: ${roofType}`, 20, 87);
+            doc.text(`Roof Size: ${roofSize} sq ft`, 20, 94);
+            doc.text(`Condition: ${document.getElementById('roofCondition').options[document.getElementById('roofCondition').selectedIndex].text}`, 20, 101);
+            
+            // Estimate
+            doc.setFontSize(16);
+            doc.setTextColor(26, 86, 219);
+            doc.text('Estimated Cost:', 105, 120, null, null, 'center');
+            
+            doc.setFontSize(24);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`${formatCurrency(minPrice)} - ${formatCurrency(maxPrice)}`, 105, 135, null, null, 'center');
+            
+            // Notes
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text('* This is an automated estimate. Final pricing may vary after professional inspection.', 105, 160, null, null, 'center');
+            doc.text('** This estimate is valid for 30 days from the date of generation.', 105, 167, null, null, 'center');
+            
+            // Footer
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Generated by RoofingPro - The Ultimate Lead Generation Solution for Roofers', 105, 280, null, null, 'center');
+            
+            // Save the PDF
+            window.currentPDF = doc;
+        }
+        
+        // Simulate email sending
+        function simulateEmailSending(name, email, phone, address, roofType, roofSize, condition, minPrice, maxPrice) {
+            // In a real implementation, this would use Formspree or similar service
+            console.log('Lead generated and emailed:');
+            console.log({name, email, phone, address, roofType, roofSize, condition, minPrice, maxPrice});
+            
+            // For demo purposes, store in localStorage
+            const lead = {
+                name,
+                email,
+                phone,
+                address,
+                roofType,
+                roofSize,
+                condition,
+                minPrice,
+                maxPrice,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Store lead in localStorage
+            let leads = JSON.parse(localStorage.getItem('roofingLeads') || '[]');
+            leads.push(lead);
+            localStorage.setItem('roofingLeads', JSON.stringify(leads));
+        }
+        
+        // Download PDF
+        function downloadPDF() {
+            if (window.currentPDF) {
+                window.currentPDF.save(`Roofing_Estimate_${new Date().toISOString().slice(0, 10)}.pdf`);
+                closeModal();
+            }
+        }
+        
+        // Close modal
+        function closeModal() {
+            successModal.style.display = 'none';
+        }
+        
+        // Scroll to calculator
+        function scrollToCalculator() {
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Open contact modal
+        function openContactModal() {
+            alert("Contact our sales team at sales@roofingpro.com or call (888) 555-ROOF to purchase this lead generation system for your roofing business!");
+        }
+        
+        // Initialize when page loads
+        window.onload = initCalculator;
+    </script>
+</body>
+</html>
